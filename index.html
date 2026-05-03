@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pill Reminder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Pill Reminder</h1>
+    <button id="notify-btn" class="btn btn-ghost" type="button">Enable notifications</button>
+  </header>
+
+  <main class="app-main">
+    <section class="card">
+      <h2>Add a pill</h2>
+      <form id="pill-form" class="pill-form">
+        <label class="field">
+          <span>Name</span>
+          <input id="name" type="text" required placeholder="e.g. Vitamin D" />
+        </label>
+
+        <label class="field">
+          <span>Dose</span>
+          <input id="dose" type="text" placeholder="e.g. 1 tablet" />
+        </label>
+
+        <div class="field">
+          <span>Times</span>
+          <div id="times-list" class="times-list">
+            <div class="time-row">
+              <input type="time" class="time-input" required />
+              <button type="button" class="btn btn-icon remove-time" aria-label="Remove time">&times;</button>
+            </div>
+          </div>
+          <button type="button" id="add-time" class="btn btn-link">+ Add another time</button>
+        </div>
+
+        <label class="field">
+          <span>Notes (optional)</span>
+          <input id="notes" type="text" placeholder="e.g. with food" />
+        </label>
+
+        <button type="submit" class="btn btn-primary">Add pill</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Today's schedule</h2>
+        <span id="today-date" class="muted"></span>
+      </div>
+      <ul id="schedule-list" class="schedule-list"></ul>
+      <p id="schedule-empty" class="muted empty">Nothing scheduled. Add a pill above.</p>
+    </section>
+
+    <section class="card">
+      <h2>All pills</h2>
+      <ul id="pills-list" class="pills-list"></ul>
+      <p id="pills-empty" class="muted empty">No pills yet.</p>
+    </section>
+  </main>
+
+  <template id="pill-item-template">
+    <li class="pill-item">
+      <div class="pill-info">
+        <strong class="pill-name"></strong>
+        <span class="pill-dose muted"></span>
+        <span class="pill-times muted"></span>
+        <span class="pill-notes muted"></span>
+      </div>
+      <button type="button" class="btn btn-danger delete-pill">Delete</button>
+    </li>
+  </template>
+
+  <template id="schedule-item-template">
+    <li class="schedule-item">
+      <div class="schedule-time"></div>
+      <div class="schedule-info">
+        <strong class="schedule-name"></strong>
+        <span class="schedule-dose muted"></span>
+      </div>
+      <button type="button" class="btn btn-success take-btn">Mark taken</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
